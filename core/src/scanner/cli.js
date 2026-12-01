@@ -9,6 +9,14 @@ import { globalPromptArmor } from './engine.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const UI_DIR = path.resolve(__dirname, '../../../ui');
+const PKG_VERSION = (() => {
+  try {
+    const pkg = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../package.json'), 'utf-8'));
+    return pkg.version || '1.1.0';
+  } catch {
+    return '1.1.0';
+  }
+})();
 
 const args = process.argv.slice(2);
 const command = args[0] || 'inspect';
@@ -20,7 +28,7 @@ async function main() {
   }
 
   if (args.includes('--version') || args.includes('-v')) {
-    console.log('promptarmor v1.0.0 (1nsharma-labs)');
+    console.log(`promptarmor v${PKG_VERSION} (1nsharma-labs)`);
     process.exit(0);
   }
 

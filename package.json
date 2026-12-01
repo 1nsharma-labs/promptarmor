@@ -1,6 +1,6 @@
 {
   "name": "@1nsharma-labs/promptarmor",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The Open-Source Prompt Injection, Jailbreak & LLM Guardrail Firewall",
   "main": "core/src/scanner/engine.js",
   "bin": {
@@ -10,6 +10,8 @@
   "scripts": {
     "start": "node core/src/scanner/cli.js",
     "inspect": "node core/src/scanner/cli.js inspect",
+    "build": "node -e \"Promise.all([import('./core/src/scanner/engine.js'), import('./core/src/middleware/express.js'), import('./ee/license/verifier.js')]).then(() => console.log('Build & ESM check OK'))\"",
+    "lint": "node -e \"import('node:fs').then(async fs => { const { execFileSync } = await import('node:child_process'); const walk = d => fs.readdirSync(d, { withFileTypes: true }).flatMap(e => e.isDirectory() ? walk(d + '/' + e.name) : e.name.endsWith('.js') ? [d + '/' + e.name] : []); for (const f of ['core', 'ee', 'test'].flatMap(walk)) execFileSync(process.execPath, ['--check', f], { stdio: 'inherit' }); })\"",
     "test": "node test/test_promptarmor.js"
   },
   "keywords": [
@@ -25,12 +27,12 @@
     "open-source"
   ],
   "author": "1nsharma-labs",
-  "license": "Apache-2.0",
+  "license": "MIT",
   "repository": {
     "type": "git",
     "url": "https://github.com/1nsharma-labs/promptarmor.git"
   },
   "engines": {
-    "node": ">=18.0.0"
+    "node": ">=20.0.0"
   }
 }
